@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EveXa Buddy — Glass UI Screens</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --g:rgba(255,255,255,0.07);
+  --g2:rgba(255,255,255,0.05);
+  --g3:rgba(255,255,255,0.11);
+  --gb:rgba(255,255,255,0.13);
+  --blur:blur(20px);
+  --blur2:blur(32px);
+  --acc:#6c8cff;
+  --acc2:#a78bfa;
+  --grn:#22c55e;
+  --red:#ef4444;
+  --org:#f59e0b;
+  --txt:#f0f0f5;
+  --mut:rgba(240,240,245,0.45);
+  --mut2:rgba(240,240,245,0.65);
+  --glow:rgba(108,140,255,0.3);
+}
+body{font-family:'DM Sans',sans-serif;background:#07090f;color:var(--txt);min-height:100vh;overflow-x:hidden;}
+
+/* AMBIENT */
+.amb{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.45;animation:drift 14s ease-in-out infinite alternate;}
+.o1{width:500px;height:500px;background:#2a3fd4;top:-150px;left:-100px;}
+.o2{width:400px;height:400px;background:#6d28d9;top:300px;right:-120px;animation-delay:-5s;animation-duration:11s;}
+.o3{width:350px;height:350px;background:#0c4a8a;bottom:0;left:100px;animation-delay:-9s;animation-duration:17s;}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,30px) scale(1.1)}}
+
+/* PAGE */
+.page-hd{position:relative;z-index:10;text-align:center;padding:40px 20px 20px;}
+.page-hd h1{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;background:linear-gradient(135deg,#fff 0%,var(--acc) 60%,var(--acc2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.page-hd p{font-size:13px;color:var(--mut2);margin-top:5px;}
+
+/* TABS */
+.tabs{position:relative;z-index:10;display:flex;justify-content:center;gap:6px;padding:0 16px 28px;flex-wrap:wrap;}
+.tab{padding:8px 16px;border-radius:20px;border:1px solid var(--gb);background:var(--g2);color:var(--mut2);font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;backdrop-filter:var(--blur);}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;box-shadow:0 4px 16px var(--glow);}
+
+/* SCREENS */
+.view{display:none;}
+.view.on{display:flex;justify-content:center;flex-wrap:wrap;gap:28px;padding:0 16px 60px;position:relative;z-index:10;}
+
+/* PHONE */
+.pw{display:flex;flex-direction:column;align-items:center;gap:11px;}
+.plbl{font-size:10px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--mut);}
+.phone{width:315px;height:655px;background:rgba(7,9,15,0.92);border-radius:44px;border:1.5px solid rgba(255,255,255,0.11);overflow:hidden;position:relative;box-shadow:0 40px 80px rgba(0,0,0,0.7),0 0 60px rgba(108,140,255,0.07),inset 0 1px 0 rgba(255,255,255,0.06);}
+.phone::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:92px;height:24px;background:rgba(0,0,0,0.95);border-radius:0 0 16px 16px;z-index:99;}
+.sc{width:100%;height:100%;overflow:hidden;display:flex;flex-direction:column;}
+
+/* GLASS HEADER */
+.ghdr{height:56px;background:rgba(255,255,255,0.05);backdrop-filter:var(--blur2);-webkit-backdrop-filter:var(--blur2);border-bottom:1px solid var(--gb);display:flex;align-items:center;justify-content:space-between;padding:0 15px;padding-top:24px;flex-shrink:0;position:relative;z-index:20;}
+.glogo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;background:linear-gradient(90deg,#fff,var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.gbtn{width:32px;height:32px;background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--mut2);cursor:pointer;}
+.gbtn.acc{background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff;box-shadow:0 4px 14px var(--glow);}
+
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;scrollbar-width:none;}
+.scroll::-webkit-scrollbar{display:none;}
+
+/* GLASS BOTTOM NAV */
+.gbnav{height:56px;background:rgba(255,255,255,0.04);backdrop-filter:var(--blur2);-webkit-backdrop-filter:var(--blur2);border-top:1px solid var(--gb);display:flex;align-items:center;justify-content:space-around;padding:0 4px 4px;flex-shrink:0;z-index:20;}
+.bni{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;padding:4px;cursor:pointer;position:relative;}
+.bni i{font-size:17px;color:var(--mut);transition:all 0.2s;}
+.bni span{font-size:9px;color:var(--mut);font-weight:500;}
+.bni.on i{color:var(--acc);filter:drop-shadow(0 0 6px var(--glow));}
+.bni.on span{color:var(--acc);font-weight:700;}
+.bni.on::after{content:'';position:absolute;bottom:0;width:18px;height:2.5px;background:var(--acc);border-radius:2px;box-shadow:0 0 8px var(--glow);}
+.bni .dot{position:absolute;top:3px;right:8px;width:7px;height:7px;background:var(--red);border-radius:50%;border:1.5px solid rgba(7,9,15,0.9);}
+
+/* GLASS CARD */
+.gc{background:var(--g2);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:16px;}
+
+/* ══════════════════════════════════════
+   LOGIN
+══════════════════════════════════════ */
+.login-wrap{flex:1;display:flex;flex-direction:column;padding:28px 22px 20px;position:relative;overflow:hidden;}
+.login-wrap::before{content:'';position:absolute;top:-60px;left:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(108,140,255,0.18) 0%,transparent 70%);}
+.login-wrap::after{content:'';position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(167,139,250,0.15) 0%,transparent 70%);}
+.lb{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:2px;}
+.lb span{color:var(--acc2);}
+.ls{font-size:12px;color:var(--mut2);margin-bottom:22px;}
+.hero-area{height:90px;background:linear-gradient(135deg,rgba(59,85,230,0.25),rgba(124,58,237,0.2));border:1px solid var(--gb);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;margin-bottom:20px;backdrop-filter:var(--blur);}
+.inp-w{position:relative;margin-bottom:10px;}
+.inp-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:13px;}
+.inp{width:100%;padding:12px 14px 12px 38px;background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;color:var(--txt);font-size:12.5px;font-family:'DM Sans',sans-serif;outline:none;}
+.inp::placeholder{color:var(--mut);}
+.row-between{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.chk{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut2);cursor:pointer;}
+.chk input{accent-color:var(--acc);}
+.fp{font-size:11px;color:var(--acc2);font-weight:600;cursor:pointer;}
+.pri-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;border-radius:12px;color:#fff;font-size:13px;font-weight:700;font-family:'DM Sans',sans-serif;cursor:pointer;letter-spacing:0.3px;box-shadow:0 6px 20px var(--glow);margin-bottom:14px;}
+.or-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.or-row::before,.or-row::after{content:'';flex:1;height:1px;background:var(--gb);}
+.or-row span{font-size:11px;color:var(--mut);}
+.soc-row{display:flex;gap:8px;}
+.soc-btn{flex:1;padding:10px;background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--txt);font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;}
+.login-ft{text-align:center;font-size:11px;color:var(--mut);margin-top:14px;}
+.login-ft a{color:var(--acc2);font-weight:600;}
+.role-chips{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;}
+.role-chip{flex:1;min-width:80px;padding:10px 8px;background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.role-chip.sel{border-color:var(--acc);background:rgba(108,140,255,0.12);box-shadow:0 0 16px rgba(108,140,255,0.2);}
+.role-chip .ri{font-size:20px;margin-bottom:4px;}
+.role-chip .rn{font-size:10px;font-weight:700;color:var(--mut2);}
+.role-chip.sel .rn{color:var(--acc2);}
+
+/* ══════════════════════════════════════
+   USER PROFILE
+══════════════════════════════════════ */
+.prof-cover{height:120px;background:linear-gradient(135deg,#0d1035,#1a1060,#0d2a50);display:flex;align-items:center;justify-content:center;font-size:52px;flex-shrink:0;position:relative;}
+.prof-cover-btns{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;}
+.cov-btn{width:30px;height:30px;background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;cursor:pointer;}
+.prof-av{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:22px;border:3px solid rgba(7,9,15,0.9);box-shadow:0 0 20px var(--glow);}
+.prof-info{padding:32px 16px 12px;text-align:center;}
+.prof-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;}
+.prof-handle{font-size:11px;color:var(--mut2);margin-top:2px;}
+.prof-badge{display:inline-flex;align-items:center;gap:4px;margin-top:6px;background:rgba(108,140,255,0.15);border:1px solid rgba(108,140,255,0.25);padding:3px 10px;border-radius:20px;font-size:10px;color:var(--acc2);font-weight:600;}
+.prof-stats{display:flex;justify-content:center;gap:22px;margin:12px 0;}
+.pst{text-align:center;}
+.pst-v{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;}
+.pst-l{font-size:9px;color:var(--mut);text-transform:uppercase;letter-spacing:0.5px;}
+.prof-btns{display:flex;gap:7px;padding:0 14px 12px;}
+.pbtn{flex:1;padding:9px;border-radius:11px;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;text-align:center;}
+.pb-pri{background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;color:#fff;box-shadow:0 4px 14px var(--glow);}
+.pb-sec{background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);color:var(--txt);}
+.prof-tabs{display:flex;border-bottom:1px solid var(--gb);flex-shrink:0;}
+.ptab{flex:1;padding:10px;text-align:center;font-size:11px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;}
+.ptab.on{color:var(--acc);border-bottom-color:var(--acc);}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 14px;}
+.tg-item{background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;transition:all 0.2s;}
+.tg-item:hover{border-color:var(--acc);background:rgba(108,140,255,0.08);}
+.tg-ico{font-size:21px;margin-bottom:4px;}
+.tg-nm{font-size:9px;font-weight:600;color:var(--mut2);}
+.mini-post{background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;padding:10px 12px;margin:0 14px 8px;font-size:11.5px;color:var(--mut2);line-height:1.5;}
+
+/* ══════════════════════════════════════
+   MESSAGES
+══════════════════════════════════════ */
+.msg-search{margin:8px 12px;background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:11px;padding:9px 12px;display:flex;align-items:center;gap:8px;}
+.msg-search i{color:var(--mut);font-size:12px;}
+.msg-search span{font-size:12px;color:var(--mut);}
+.msg-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:background 0.15s;}
+.msg-item:hover{background:rgba(255,255,255,0.02);}
+.m-av{width:43px;height:43px;border-radius:50%;background:var(--g3);backdrop-filter:var(--blur);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;position:relative;}
+.m-online{position:absolute;bottom:1px;right:1px;width:10px;height:10px;background:var(--grn);border-radius:50%;border:2px solid rgba(7,9,15,0.9);}
+.m-body{flex:1;min-width:0;}
+.m-r1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;}
+.m-name{font-size:13px;font-weight:700;}
+.m-time{font-size:10px;color:var(--mut);}
+.m-prev{font-size:11px;color:var(--mut2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.m-badge{width:18px;height:18px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0;box-shadow:0 0 8px var(--glow);}
+.msg-section{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);padding:10px 14px 4px;}
+
+/* ══════════════════════════════════════
+   SEARCH
+══════════════════════════════════════ */
+.search-bar{margin:8px 12px;background:var(--g3);backdrop-filter:var(--blur);border:1px solid rgba(108,140,255,0.3);border-radius:13px;padding:10px 13px;display:flex;align-items:center;gap:9px;box-shadow:0 0 20px rgba(108,140,255,0.1);}
+.search-bar i{color:var(--acc);font-size:14px;}
+.search-bar input{flex:1;background:none;border:none;color:var(--txt);font-size:13px;font-family:'DM Sans',sans-serif;outline:none;}
+.search-bar input::placeholder{color:var(--mut);}
+.s-tabs{display:flex;gap:0;padding:0 12px 8px;}
+.stab{flex:1;padding:7px;text-align:center;font-size:11px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;cursor:pointer;}
+.stab.on{color:var(--acc);border-bottom-color:var(--acc);}
+.trending-label{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);padding:8px 14px 4px;}
+.trending-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;}
+.t-rank{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--acc);width:20px;text-align:center;}
+.t-info{flex:1;}
+.t-tag{font-size:12px;font-weight:700;}
+.t-count{font-size:10px;color:var(--mut);margin-top:1px;}
+.t-fire{font-size:14px;}
+.people-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);}
+.p-av2{width:38px;height:38px;border-radius:50%;background:var(--g3);backdrop-filter:var(--blur);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.p-inf{flex:1;}
+.p-nm{font-size:12.5px;font-weight:700;}
+.p-sub{font-size:10px;color:var(--mut);}
+.follow-btn{padding:5px 12px;background:linear-gradient(135deg,var(--acc),var(--acc2));border:none;border-radius:16px;color:#fff;font-size:10px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px var(--glow);}
+.following-btn{padding:5px 12px;background:var(--g);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:16px;color:var(--mut2);font-size:10px;font-weight:700;cursor:pointer;}
+
+/* ══════════════════════════════════════
+   NOTIFICATIONS
+══════════════════════════════════════ */
+.notif-hdr{padding:24px 14px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--gb);}
+.notif-hdr h2{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;}
+.notif-hdr span{font-size:11px;color:var(--acc2);font-weight:600;cursor:pointer;}
+.notif-day{font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);padding:10px 14px 4px;}
+.notif-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;}
+.notif-item.unread{background:rgba(108,140,255,0.04);}
+.n-av{width:38px;height:38px;border-radius:50%;background:var(--g3);backdrop-filter:var(--blur);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;position:relative;}
+.n-type{position:absolute;bottom:-2px;right:-2px;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;border:2px solid rgba(7,9,15,0.9);}
+.n-txt{flex:1;}
+.n-txt span{font-size:11.5px;color:var(--txt);line-height:1.4;}
+.n-txt span b{font-weight:700;}
+.n-time{font-size:9px;color:var(--mut);margin-top:2px;}
+.n-thumb{width:36px;height:36px;border-radius:8px;background:var(--g2);border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.n-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);flex-shrink:0;box-shadow:0 0 6px var(--glow);}
+
+/* ══════════════════════════════════════
+   LMS
+══════════════════════════════════════ */
+.lms-banner{margin:10px 12px;background:linear-gradient(135deg,rgba(59,85,230,0.4),rgba(124,58,237,0.35));backdrop-filter:var(--blur);border:1px solid rgba(108,140,255,0.25);border-radius:16px;padding:14px 16px;position:relative;overflow:hidden;}
+.lms-banner::after{content:'🎓';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;opacity:0.2;}
+.lb-greeting{font-size:11px;color:rgba(255,255,255,0.7);}
+.lb-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:#fff;margin:2px 0;}
+.lb-sub{font-size:11px;color:rgba(255,255,255,0.6);}
+.lms-stats{display:flex;gap:8px;padding:4px 12px 8px;}
+.lst{flex:1;background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;padding:10px;text-align:center;}
+.lst-v{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;}
+.lst-l{font-size:9px;color:var(--mut);margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;}
+.sec-hdr{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 6px;}
+.sec-hdr h3{font-size:13px;font-weight:700;}
+.sec-hdr a{font-size:11px;color:var(--acc2);font-weight:600;cursor:pointer;}
+.course-scroll{display:flex;gap:9px;padding:2px 12px 10px;overflow-x:auto;scrollbar-width:none;}
+.course-scroll::-webkit-scrollbar{display:none;}
+.course-card{flex-shrink:0;width:120px;background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:13px;overflow:hidden;cursor:pointer;transition:all 0.2s;}
+.course-card:hover{border-color:var(--acc);transform:translateY(-2px);}
+.cc-thumb{height:60px;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.cc-info{padding:7px 9px;}
+.cc-name{font-size:11px;font-weight:700;color:var(--txt);}
+.cc-tchr{font-size:9px;color:var(--mut);margin-top:1px;}
+.prog-bar{height:3px;background:rgba(255,255,255,0.1);border-radius:2px;margin-top:5px;}
+.prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2));}
+.lms-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 8px;}
+.lf-item{background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:13px;padding:12px;cursor:pointer;transition:all 0.2s;}
+.lf-item:hover{border-color:var(--acc);background:rgba(108,140,255,0.08);}
+.lf-ico{font-size:22px;margin-bottom:6px;}
+.lf-title{font-size:11px;font-weight:700;color:var(--txt);}
+.lf-sub{font-size:9px;color:var(--mut);margin-top:2px;line-height:1.4;}
+.lf-badge{display:inline-block;margin-top:4px;padding:2px 6px;border-radius:6px;font-size:9px;font-weight:700;}
+.b-new{background:rgba(34,197,94,0.15);color:var(--grn);}
+.b-hot{background:rgba(239,68,68,0.15);color:var(--red);}
+.b-live{background:rgba(245,158,11,0.15);color:var(--org);}
+.upcoming-item{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;margin:0 12px 7px;cursor:pointer;}
+.up-time{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-radius:8px;padding:5px 8px;text-align:center;flex-shrink:0;}
+.up-t{font-family:'Syne',sans-serif;font-size:12px;font-weight:800;}
+.up-d{font-size:8px;opacity:0.8;}
+.up-info{flex:1;}
+.up-title{font-size:12px;font-weight:700;}
+.up-sub{font-size:10px;color:var(--mut);margin-top:1px;}
+.up-join{padding:5px 11px;background:rgba(108,140,255,0.15);border:1px solid rgba(108,140,255,0.3);border-radius:16px;color:var(--acc2);font-size:10px;font-weight:700;cursor:pointer;}
+.assign-item{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,0.04);cursor:pointer;}
+.a-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.a-info{flex:1;}
+.a-title{font-size:12px;font-weight:700;}
+.a-sub{font-size:10px;color:var(--mut);margin-top:1px;}
+.a-due{font-size:10px;font-weight:600;padding:3px 8px;border-radius:7px;}
+.due-red{background:rgba(239,68,68,0.15);color:var(--red);}
+.due-grn{background:rgba(34,197,94,0.15);color:var(--grn);}
+.due-org{background:rgba(245,158,11,0.15);color:var(--org);}
+</style>
+</head>
+<body>
+<div class="amb"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<div class="page-hd">
+  <h1>EveXa Buddy — Glass UI</h1>
+  <p>Login · Profile · Messages · Search · Notifications · LMS</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab on"  onclick="sw('login',this)">🔐 Login</button>
+  <button class="tab"     onclick="sw('prof',this)">👤 Profile</button>
+  <button class="tab"     onclick="sw('msg',this)">💬 Messages</button>
+  <button class="tab"     onclick="sw('srch',this)">🔍 Search</button>
+  <button class="tab"     onclick="sw('notif',this)">🔔 Notifs</button>
+  <button class="tab"     onclick="sw('lms',this)">🎓 LMS</button>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div class="view on" id="v-login">
+  <div class="pw">
+    <div class="plbl">Role Select</div>
+    <div class="phone"><div class="sc">
+      <div class="login-wrap">
+        <div class="lb">EveXa <span>Buddy</span></div>
+        <div class="ls">Select your role to continue</div>
+        <div class="role-chips">
+          <div class="role-chip sel"><div class="ri">🎓</div><div class="rn">Student</div></div>
+          <div class="role-chip"><div class="ri">👨‍🏫</div><div class="rn">Teacher</div></div>
+          <div class="role-chip"><div class="ri">🛡️</div><div class="rn">Admin</div></div>
+        </div>
+        <div class="hero-area">📱✨</div>
+        <div class="inp-w"><i class="fas fa-envelope inp-ico"></i><input class="inp" placeholder="Enter your email"></div>
+        <div class="inp-w"><i class="fas fa-lock inp-ico"></i><input class="inp" type="password" placeholder="Password"></div>
+        <div class="row-between">
+          <label class="chk"><input type="checkbox" checked> Remember me</label>
+          <span class="fp">Forgot Password?</span>
+        </div>
+        <button class="pri-btn">Log In →</button>
+        <div class="or-row"><span>Or continue with</span></div>
+        <div class="soc-row">
+          <div class="soc-btn"><i class="fab fa-google" style="color:#ea4335"></i> Google</div>
+          <div class="soc-btn"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</div>
+        </div>
+        <div class="login-ft">Don't have an account? <a>Sign Up</a></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="pw">
+    <div class="plbl">Sign Up</div>
+    <div class="phone"><div class="sc">
+      <div class="login-wrap">
+        <div class="lb">Create <span>Account</span></div>
+        <div class="ls">Join EveXa Buddy — it's free!</div>
+        <div class="role-chips">
+          <div class="role-chip sel"><div class="ri">🎓</div><div class="rn">Student</div></div>
+          <div class="role-chip"><div class="ri">👨‍🏫</div><div class="rn">Teacher</div></div>
+        </div>
+        <div class="inp-w"><i class="fas fa-user inp-ico"></i><input class="inp" placeholder="Full Name"></div>
+        <div class="inp-w"><i class="fas fa-envelope inp-ico"></i><input class="inp" placeholder="Email address"></div>
+        <div class="inp-w"><i class="fas fa-phone inp-ico"></i><input class="inp" placeholder="Mobile number"></div>
+        <div class="inp-w"><i class="fas fa-lock inp-ico"></i><input class="inp" type="password" placeholder="Create password"></div>
+        <div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:14px;">
+          <input type="checkbox" style="accent-color:var(--acc);margin-top:2px;">
+          <span style="font-size:11px;color:var(--mut2);">I agree to <a style="color:var(--acc2)">Terms</a> and <a style="color:var(--acc2)">Privacy Policy</a></span>
+        </div>
+        <button class="pri-btn">Create Account →</button>
+        <div class="or-row"><span>Or sign up with</span></div>
+        <div class="soc-row">
+          <div class="soc-btn"><i class="fab fa-google" style="color:#ea4335"></i> Google</div>
+          <div class="soc-btn"><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</div>
+        </div>
+        <div class="login-ft">Already have an account? <a>Log In</a></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══ PROFILE ══ -->
+<div class="view" id="v-prof">
+  <div class="pw">
+    <div class="plbl">Student Profile</div>
+    <div class="phone"><div class="sc">
+      <div class="prof-cover">
+        🌌
+        <div class="prof-cover-btns">
+          <div class="cov-btn"><i class="fas fa-arrow-left"></i></div>
+          <div class="cov-btn"><i class="fas fa-edit"></i></div>
+        </div>
+        <div class="prof-av">👨‍🎓</div>
+      </div>
+      <div class="prof-info">
+        <div class="prof-name">Prince Kumar</div>
+        <div class="prof-handle">@prince · Patna, Bihar 📍</div>
+        <div class="prof-badge"><i class="fas fa-graduation-cap"></i> Student · JEE Aspirant</div>
+        <div class="prof-stats">
+          <div class="pst"><div class="pst-v">48</div><div class="pst-l">Posts</div></div>
+          <div class="pst"><div class="pst-v">1.2k</div><div class="pst-l">Followers</div></div>
+          <div class="pst"><div class="pst-v">312</div><div class="pst-l">Following</div></div>
+        </div>
+      </div>
+      <div class="prof-btns">
+        <div class="pbtn pb-pri">Edit Profile</div>
+        <div class="pbtn pb-sec"><i class="fas fa-share-alt"></i> Share</div>
+        <div class="pbtn pb-sec" style="flex:0.4;">⋯</div>
+      </div>
+      <div class="prof-tabs">
+        <div class="ptab on">Tools</div>
+        <div class="ptab">Posts</div>
+        <div class="ptab">Saved</div>
+      </div>
+      <div class="scroll">
+        <div class="tool-grid">
+          <div class="tg-item"><div class="tg-ico">🧠</div><div class="tg-nm">Focus Board</div></div>
+          <div class="tg-item"><div class="tg-ico">📝</div><div class="tg-nm">Notepad</div></div>
+          <div class="tg-item"><div class="tg-ico">💰</div><div class="tg-nm">Money</div></div>
+          <div class="tg-item"><div class="tg-ico">🎮</div><div class="tg-nm">Games</div></div>
+          <div class="tg-item"><div class="tg-ico">📄</div><div class="tg-nm">PDF Tools</div></div>
+          <div class="tg-item"><div class="tg-ico">📋</div><div class="tg-nm">Resume</div></div>
+          <div class="tg-item"><div class="tg-ico">🧮</div><div class="tg-nm">Calculator</div></div>
+          <div class="tg-item"><div class="tg-ico">📰</div><div class="tg-nm">News Feed</div></div>
+          <div class="tg-item"><div class="tg-ico">🎓</div><div class="tg-nm">LMS</div></div>
+        </div>
+        <div style="height:12px;"></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="pw">
+    <div class="plbl">Teacher Profile</div>
+    <div class="phone"><div class="sc">
+      <div class="prof-cover" style="background:linear-gradient(135deg,#0a2e1a,#0f4d2a,#0a2e3a);">
+        🌿
+        <div class="prof-cover-btns">
+          <div class="cov-btn"><i class="fas fa-arrow-left"></i></div>
+          <div class="cov-btn"><i class="fas fa-ellipsis-v"></i></div>
+        </div>
+        <div class="prof-av" style="background:linear-gradient(135deg,#059669,#0d9488);">👨‍🏫</div>
+      </div>
+      <div class="prof-info">
+        <div class="prof-name">Dr. Payal Singh</div>
+        <div class="prof-handle">@drpayal · Mathematics</div>
+        <div class="prof-badge" style="background:rgba(5,150,105,0.15);border-color:rgba(5,150,105,0.25);color:#6ee7b7;"><i class="fas fa-chalkboard-teacher"></i> Verified Teacher</div>
+        <div class="prof-stats">
+          <div class="pst"><div class="pst-v" style="color:#6ee7b7;">142</div><div class="pst-l">Students</div></div>
+          <div class="pst"><div class="pst-v" style="color:#6ee7b7;">8</div><div class="pst-l">Courses</div></div>
+          <div class="pst"><div class="pst-v" style="color:#6ee7b7;">4.8★</div><div class="pst-l">Rating</div></div>
+        </div>
+      </div>
+      <div class="prof-btns">
+        <div class="pbtn" style="background:linear-gradient(135deg,#059669,#0d9488);border:none;color:#fff;flex:2;text-align:center;border-radius:11px;padding:9px;font-size:12px;font-weight:600;">Message</div>
+        <div class="pbtn pb-sec">Follow</div>
+        <div class="pbtn pb-sec" style="flex:0.4;">⋯</div>
+      </div>
+      <div class="prof-tabs">
+        <div class="ptab on">Content</div>
+        <div class="ptab">Students</div>
+        <div class="ptab">About</div>
+      </div>
+      <div class="scroll">
+        <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+          <div style="background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(5,150,105,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;">📹</div>
+            <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Calculus — Lecture 5</div><div style="font-size:10px;color:var(--mut);margin-top:1px;">Video · 48 min · 89 views</div></div>
+            <span style="background:rgba(245,158,11,0.15);color:var(--org);font-size:9px;font-weight:700;padding:3px 7px;border-radius:7px;">Live</span>
+          </div>
+          <div style="background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(59,130,246,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;">📄</div>
+            <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Formula Sheet PDF</div><div style="font-size:10px;color:var(--mut);margin-top:1px;">PDF · 2.4 MB · 134 downloads</div></div>
+            <span style="background:rgba(34,197,94,0.15);color:var(--grn);font-size:9px;font-weight:700;padding:3px 7px;border-radius:7px;">Free</span>
+          </div>
+          <div style="background:var(--g2);backdrop-filter:var(--blur);border:1px solid var(--gb);border-radius:12px;padding:11px 13px;display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <div style="width:36px;height:36px;border-radius:10px;background:rgba(124,58,237,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;">🧪</div>
+            <div style="flex:1;"><div style="font-size:12px;font-weight:700;">Chapter 3 Quiz</div><div style="font-size:10px;color:var(--mut);margin-top:1px;">Quiz · 20 questions</div></div>
+            <span style="background:rgba(239,68,68,0.15);color:var(--red);font-size:9px;font-weight:700;padding:3px 7px;border-radius:7px;">Due Tomorrow</span>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══ MESSAGES ══ -->
+<div class="view" id="v-msg">
+  <div class="pw">
+    <div class="plbl">Messages List</div>
+    <div class="phone"><div class="sc">
+      <div class="ghdr">
+        <div class="glogo">Messages</div>
+        <div style="display:flex;gap:6px;">
+          <div class="gbtn"><i class="fas fa-search"></i></div>
+          <div class="gbtn acc"><i class="fas fa-plus"></i></div>
+        </div>
+      </div>
+      <div class="msg-search"><i class="fas fa-search"></i><span>Search messages...</span></div>
+      <div class="scroll">
+        <div class="msg-section">Online Now</div>
+        <div style="display:flex;gap:10px;padding:4px 12px 10px;overflow-x:auto;scrollbar-width:none;">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;">
+            <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid var(--acc);box-shadow:0 0 12px var(--glow);">🎓</div>
+            <span style="font-size:9px;color:var(--mut2);">Rohit</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;">
+            <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#059669,#0d9488);display:flex;align-items:center;justify-content:center;font-size:17px;border:2px solid #059669;box-shadow:0 0 12px rgba(5,150,105,0.4);">👩‍🏫</div>
+            <span style="font-size:9px;color:var(--mut2);">Dr.Priya</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;">
+            <div style="width:42px;height:42px;border-radius:50%;background:var(--g3);backdrop-filter:var(--blur);border:2px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:17px;">👨‍🎓</div>
+            <span style="font-size:9px;color:var(--mut2);">Anjali</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;">
+            <div style="width:42px;height:42px;border-radius:50%;background:var(--g3);backdrop-filter:var(--blur);border:2px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:17px;">🧑‍💻</div>
+            <span style="font-size:9px;color:var(--mut2);">Vikram</span>
+          </div>
+        </div>
+        <div class="msg-section">Recent</div>
+        <div class="msg-item">
+          <div class="m-av">🎓<div class="m-online"></div></div>
+          <div class="m-body">
+            <div class="m-r1"><span class="m-name">Rohit Verma</span><span class="m-time">21:15</span></div>
+            <div class="m-prev">Bhai wo calculus formula bhej dena 📐</div>
+          </div>
+          <div class="m-badge">2</div>
+        </div>
+        <div class="msg-item">
+          <div class="m-av">👩‍🏫</div>
+          <div class="m-body">
+            <div class="m-r1"><span class="m-name">Dr. Payal Singh</span><span class="m-time">18:30</span></div>
+            <div class="m-prev">Assignment deadline extended ✅</div>
+          </div>
+        </div>
+        <div class="msg-item">
+          <div class="m-av" style="background:linear-gradient(135deg,var(--acc),var(--acc2));font-size:13px;font-weight:800;color:#fff;font-family:'Syne',sans-serif;">EB</div>
+          <div class="m-body">
+            <div class="m-r1"><span class="m-name">EveXa Buddy</span><span class="m-time">10:00</span></div>
+            <div class="m-prev">⚡ New feature: Resume Builder updated!</div>
+          </div>
+        </div>
+        <div class="msg-item">
+          <div class="m-av">👥<div class="m-online"></div></div>
+          <div class="m-body">
+            <div class="m-r1"><span class="m-name">Study Group · 6</span><span class="m-time">Sun</span></div>
+            <div class="m-prev">Anjali: Physics ch.8 done 🎉</div>
+          </div>
+          <div class="m-badge">5</div>
+        </div>
+        <div class="msg-item">
+          <div class="m-av">🧑‍💻</div>
+          <div class="m-body">
+            <div class="m-r1"><span class="m-name">Vikram Patel</span><span class="m-time">Sat</span></div>
+            <div class="m-prev">Thanks for the notes bhai 🙏</div>
+          </div>
+        </div>
+        <div class="msg-item">
+          <div class="m-av">👩‍🎓</div>
+          <div class="m-body">
+            <div class="m-r1"><span class="m-name">Anjali Kumari</span><span class="m-time">Fri</span></div>
+            <div class="m-prev">Can you share the PDF? 📄</div>
+          </div>
+        </div>
+        <div style="height:12px;"></div>
+      </div>
+      <div class="gbnav">
+        <div class="bni"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="bni"><i class="fas fa-brain"></i><span>Focus</span></div>
+        <div class="bni"><i class="fas fa-sticky-note"></i><span>Notes</span></div>
+        <div class="bni"><i class="fas fa-wallet"></i><span>Money</span></div>
+        <div class="bni on"><i class="fas fa-comment"></i><span>Chat</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══ SEARCH ══ -->
+<div class="view" id="v-srch">
+  <div class="pw">
+    <div class="plbl">Search — Trending</div>
+    <div class="phone"><div class="sc">
+      <div class="ghdr">
+        <div class="glogo">Explore</div>
+        <div class="gbtn"><i class="fas fa-sliders-h"></i></div>
+      </div>
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input placeholder="Search people, posts, topics...">
+        <i class="fas fa-microphone" style="color:var(--mut);font-size:13px;cursor:pointer;"></i>
+      </div>
+      <div class="s-tabs">
+        <div class="stab on">Trending</div>
+        <div class="stab">People</div>
+        <div class="stab">Posts</div>
+        <div class="stab">Topics</div>
+      </div>
+      <div class="scroll">
+        <div class="trending-label">🔥 Trending Now</div>
+        <div class="trending-item">
+          <div class="t-rank">1</div>
+          <div class="t-info"><div class="t-tag">#JEE2025</div><div class="t-count">48.2k posts</div></div>
+          <div class="t-fire">🔥</div>
+        </div>
+        <div class="trending-item">
+          <div class="t-rank">2</div>
+          <div class="t-info"><div class="t-tag">#NEET_Preparation</div><div class="t-count">32.1k posts</div></div>
+          <div class="t-fire">📚</div>
+        </div>
+        <div class="trending-item">
+          <div class="t-rank">3</div>
+          <div class="t-info"><div class="t-tag">#StudyWithMe</div><div class="t-count">19.8k posts</div></div>
+          <div class="t-fire">✏️</div>
+        </div>
+        <div class="trending-item">
+          <div class="t-rank">4</div>
+          <div class="t-info"><div class="t-tag">#UPSC2025</div><div class="t-count">15.4k posts</div></div>
+          <div class="t-fire">⚖️</div>
+        </div>
+        <div class="trending-item">
+          <div class="t-rank">5</div>
+          <div class="t-info"><div class="t-tag">#EveXaBuddy</div><div class="t-count">8.9k posts</div></div>
+          <div class="t-fire">⚡</div>
+        </div>
+        <div class="trending-label" style="margin-top:6px;">👥 Suggested People</div>
+        <div class="people-item">
+          <div class="p-av2">👩‍🏫</div>
+          <div class="p-inf"><div class="p-nm">Dr. Payal Singh</div><div class="p-sub">Mathematics · 142 students</div></div>
+          <button class="follow-btn">Follow</button>
+        </div>
+        <div class="people-item">
+          <div class="p-av2">👨‍🎓</div>
+          <div class="p-inf"><div class="p-nm">Rohit Verma</div><div class="p-sub">JEE Aspirant · Patna</div></div>
+          <button class="follow-btn">Follow</button>
+        </div>
+        <div class="people-item">
+          <div class="p-av2">👩‍🎓</div>
+          <div class="p-inf"><div class="p-nm">Anjali Kumari</div><div class="p-sub">NEET 2025 · 2 mutual</div></div>
+          <button class="following-btn">Following</button>
+        </div>
+        <div class="people-item">
+          <div class="p-av2">🧑‍🔬</div>
+          <div class="p-inf"><div class="p-nm">Dr. Ramesh Sharma</div><div class="p-sub">Physics · IIT Alumni</div></div>
+          <button class="follow-btn">Follow</button>
+        </div>
+        <div style="height:12px;"></div>
+      </div>
+      <div class="gbnav">
+        <div class="bni"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="bni on"><i class="fas fa-search"></i><span>Explore</span></div>
+        <div class="bni"><i class="fas fa-book-open"></i><span>LMS</span></div>
+        <div class="bni"><i class="fas fa-comment"></i><span>Chat</span></div>
+        <div class="bni"><i class="fas fa-user"></i><span>Profile</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══ NOTIFICATIONS ══ -->
+<div class="view" id="v-notif">
+  <div class="pw">
+    <div class="plbl">Notifications</div>
+    <div class="phone"><div class="sc">
+      <div class="ghdr">
+        <div class="glogo">Notifications</div>
+        <div style="display:flex;gap:6px;">
+          <div class="gbtn"><i class="fas fa-check-double"></i></div>
+          <div class="gbtn"><i class="fas fa-sliders-h"></i></div>
+        </div>
+      </div>
+      <div class="scroll">
+        <!-- Filter chips -->
+        <div style="display:flex;gap:7px;padding:10px 12px 6px;overflow-x:auto;scrollbar-width:none;">
+          <div style="padding:5px 12px;border-radius:20px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 4px 12px var(--glow);">All</div>
+          <div style="padding:5px 12px;border-radius:20px;background:var(--g2);border:1px solid var(--gb);color:var(--mut2);font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;backdrop-filter:var(--blur);">Likes</div>
+          <div style="padding:5px 12px;border-radius:20px;background:var(--g2);border:1px solid var(--gb);color:var(--mut2);font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;backdrop-filter:var(--blur);">Comments</div>
+          <div style="padding:5px 12px;border-radius:20px;background:var(--g2);border:1px solid var(--gb);color:var(--mut2);font-size:11px;font-weight:600;white-space:nowrap;cursor:pointer;backdrop-filter:var(--blur);">LMS</div>
+        </div>
+        <div class="notif-day">Today</div>
+        <div class="notif-item unread">
+          <div class="n-av">🎓<div class="n-type" style="background:#ef4444;">❤️</div></div>
+          <div class="n-txt"><span><b>Rohit Verma</b> liked your post about JEE preparation</span><div class="n-time">5 min ago</div></div>
+          <div class="n-thumb">📖</div>
+          <div class="n-dot"></div>
+        </div>
+        <div class="notif-item unread">
+          <div class="n-av">👩‍🏫<div class="n-type" style="background:#3b82f6;">💬</div></div>
+          <div class="n-txt"><span><b>Dr. Payal</b> commented: "Great progress! Keep it up 👍"</span><div class="n-time">18 min ago</div></div>
+          <div class="n-thumb">✏️</div>
+          <div class="n-dot"></div>
+        </div>
+        <div class="notif-item unread">
+          <div class="n-av">👩‍🎓<div class="n-type" style="background:#22c55e;">👤</div></div>
+          <div class="n-txt"><span><b>Pihu Kumari</b> started following you</span><div class="n-time">1 hr ago</div></div>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <div style="background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-size:10px;font-weight:700;padding:5px 10px;border-radius:16px;cursor:pointer;box-shadow:0 4px 10px var(--glow);">Follow</div>
+          </div>
+          <div class="n-dot"></div>
+        </div>
+        <div class="notif-item">
+          <div class="n-av">🎓<div class="n-type" style="background:#f59e0b;">🔖</div></div>
+          <div class="n-txt"><span><b>Vikram Patel</b> saved your YouTube link post</span><div class="n-time">2 hrs ago</div></div>
+          <div class="n-thumb">▶️</div>
+        </div>
+        <div class="notif-item">
+          <div class="n-av">⚡<div class="n-type" style="background:var(--acc);">📢</div></div>
+          <div class="n-txt"><span><b>EveXa Buddy</b> — New focus tips added to dashboard</span><div class="n-time">3 hrs ago</div></div>
+          <div class="n-thumb">🧠</div>
+        </div>
+        <div class="notif-day">LMS Updates</div>
+        <div class="notif-item" style="background:rgba(108,140,255,0.04);">
+          <div class="n-av">🏫<div class="n-type" style="background:#059669;">📋</div></div>
+          <div class="n-txt"><span><b>LMS</b> — Assignment graded: <b style="color:#22c55e;">87/100</b> ✅</span><div class="n-time">5 hrs ago</div></div>
+          <div class="n-thumb">📊</div>
+        </div>
+        <div class="notif-item">
+          <div class="n-av">📚<div class="n-type" style="background:#f59e0b;">⏰</div></div>
+          <div class="n-txt"><span><b>Reminder</b> — Math class starts in 30 minutes!</span><div class="n-time">6 hrs ago</div></div>
+          <div class="n-thumb">⏰</div>
+        </div>
+        <div class="notif-day">Yesterday</div>
+        <div class="notif-item">
+          <div class="n-av">🏆<div class="n-type" style="background:#f59e0b;">🏅</div></div>
+          <div class="n-txt"><span><b>You ranked #3</b> in the weekly leaderboard! 🏆</span><div class="n-time">14 hrs ago</div></div>
+          <div class="n-thumb">🏆</div>
+        </div>
+        <div style="height:12px;"></div>
+      </div>
+      <div class="gbnav">
+        <div class="bni"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="bni"><i class="fas fa-search"></i><span>Explore</span></div>
+        <div class="bni"><i class="fas fa-book-open"></i><span>LMS</span></div>
+        <div class="bni"><i class="fas fa-comment"></i><span>Chat</span></div>
+        <div class="bni on"><i class="fas fa-bell"></i><span>Notifs</span><div class="dot"></div></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══ LMS ══ -->
+<div class="view" id="v-lms">
+  <!-- Phone 1: LMS Home -->
+  <div class="pw">
+    <div class="plbl">LMS — Home</div>
+    <div class="phone"><div class="sc">
+      <div class="ghdr">
+        <div class="glogo">My LMS</div>
+        <div style="display:flex;gap:6px;">
+          <div class="gbtn"><i class="fas fa-search"></i></div>
+          <div class="gbtn" style="position:relative;"><i class="fas fa-bell"></i><div style="position:absolute;top:6px;right:6px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid rgba(7,9,15,0.9);"></div></div>
+        </div>
+      </div>
+      <div class="scroll">
+        <div class="lms-banner">
+          <div class="lb-greeting">Good morning 👋</div>
+          <div class="lb-name">Prince Kumar</div>
+          <div class="lb-sub">3 classes today · 2 tasks pending</div>
+        </div>
+        <div class="lms-stats">
+          <div class="lst"><div class="lst-v" style="color:var(--acc);">12</div><div class="lst-l">Courses</div></div>
+          <div class="lst"><div class="lst-v" style="color:var(--grn);">84%</div><div class="lst-l">Attendance</div></div>
+          <div class="lst"><div class="lst-v" style="color:var(--org);">7🔥</div><div class="lst-l">Streak</div></div>
+          <div class="lst"><div class="lst-v" style="color:var(--acc2);">#3</div><div class="lst-l">Rank</div></div>
+        </div>
+        <div class="sec-hdr"><h3>📖 My Courses</h3><a>See All</a></div>
+        <div class="course-scroll">
+          <div class="course-card">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(37,99,235,0.2));">📐</div>
+            <div class="cc-info"><div class="cc-name">Mathematics</div><div class="cc-tchr">Mr. Sharma</div><div class="prog-bar"><div class="prog-fill" style="width:72%"></div></div></div>
+          </div>
+          <div class="course-card">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(91,33,182,0.2));">⚗️</div>
+            <div class="cc-info"><div class="cc-name">Chemistry</div><div class="cc-tchr">Ms. Priya</div><div class="prog-bar"><div class="prog-fill" style="width:45%"></div></div></div>
+          </div>
+          <div class="course-card">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,rgba(5,150,105,0.3),rgba(4,120,80,0.2));">🧬</div>
+            <div class="cc-info"><div class="cc-name">Biology</div><div class="cc-tchr">Dr. Rao</div><div class="prog-bar"><div class="prog-fill" style="width:60%"></div></div></div>
+          </div>
+          <div class="course-card">
+            <div class="cc-thumb" style="background:linear-gradient(135deg,rgba(239,68,68,0.3),rgba(185,28,28,0.2));">⚛️</div>
+            <div class="cc-info"><div class="cc-name">Physics</div><div class="cc-tchr">Dr. Kumar</div><div class="prog-bar"><div class="prog-fill" style="width:88%"></div></div></div>
+          </div>
+        </div>
+        <div class="sec-hdr"><h3>📅 Upcoming Classes</h3><a>View All</a></div>
+        <div class="upcoming-item">
+          <div class="up-time"><div class="up-t">10:00</div><div class="up-d">Today</div></div>
+          <div class="up-info"><div class="up-title">Mathematics — Chapter 7</div><div class="up-sub">Mr. Sharma · Live Class</div></div>
+          <div class="up-join">Join</div>
+        </div>
+        <div class="upcoming-item">
+          <div class="up-time" style="background:linear-gradient(135deg,#059669,#0d9488);"><div class="up-t">2:00</div><div class="up-d">Today</div></div>
+          <div class="up-info"><div class="up-title">Chemistry Doubt Session</div><div class="up-sub">Ms. Priya · Q&A</div></div>
+          <div class="up-join">Join</div>
+        </div>
+        <div style="height:12px;"></div>
+      </div>
+      <div class="gbnav">
+        <div class="bni"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="bni"><i class="fas fa-book-open"></i><span>Courses</span></div>
+        <div class="bni on"><i class="fas fa-th-large"></i><span>LMS</span></div>
+        <div class="bni"><i class="fas fa-tasks"></i><span>Tasks</span></div>
+        <div class="bni"><i class="fas fa-user"></i><span>Profile</span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Phone 2: LMS Features -->
+  <div class="pw">
+    <div class="plbl">LMS — Features</div>
+    <div class="phone"><div class="sc">
+      <div class="ghdr">
+        <div class="glogo">LMS Features</div>
+        <div class="gbtn"><i class="fas fa-search"></i></div>
+      </div>
+      <div class="scroll">
+        <div style="padding:10px 12px 6px;font-size:11px;font-weight:700;color:var(--acc2);text-transform:uppercase;letter-spacing:1px;">Core Features</div>
+        <div class="lms-feature-grid">
+          <div class="lf-item">
+            <div class="lf-ico">📹</div>
+            <div class="lf-title">Live Classes</div>
+            <div class="lf-sub">Join video sessions by teachers</div>
+            <span class="lf-badge b-live">● Live Now</span>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">📚</div>
+            <div class="lf-title">Study Material</div>
+            <div class="lf-sub">PDFs, notes, slides download</div>
+            <span class="lf-badge b-new">Free</span>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">📝</div>
+            <div class="lf-title">Assignments</div>
+            <div class="lf-sub">Submit & get feedback</div>
+            <span class="lf-badge b-hot">2 Pending</span>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">🧪</div>
+            <div class="lf-title">Mock Tests</div>
+            <div class="lf-sub">Auto-graded quizzes</div>
+            <span class="lf-badge b-new">New</span>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">📊</div>
+            <div class="lf-title">Progress Report</div>
+            <div class="lf-sub">Marks, rank, attendance</div>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">💬</div>
+            <div class="lf-title">Doubt Forum</div>
+            <div class="lf-sub">Ask questions, get answers</div>
+            <span class="lf-badge b-hot">3 Replies</span>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">🏆</div>
+            <div class="lf-title">Leaderboard</div>
+            <div class="lf-sub">Compete with batchmates</div>
+            <span class="lf-badge b-new">You're #3!</span>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">📅</div>
+            <div class="lf-title">Timetable</div>
+            <div class="lf-sub">Class schedule & reminders</div>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">🎯</div>
+            <div class="lf-title">Goal Tracker</div>
+            <div class="lf-sub">Set targets, track progress</div>
+          </div>
+          <div class="lf-item">
+            <div class="lf-ico">🏅</div>
+            <div class="lf-title">Certificates</div>
+            <div class="lf-sub">Earn on completion</div>
+            <span class="lf-badge b-new">New</span>
+          </div>
+        </div>
+        <div style="padding:6px 12px 6px;font-size:11px;font-weight:700;color:var(--acc2);text-transform:uppercase;letter-spacing:1px;">Assignments Due</div>
+        <div class="assign-item">
+          <div class="a-ico" style="background:rgba(59,130,246,0.15);">📐</div>
+          <div class="a-info"><div class="a-title">Math — Chapter 7 Problems</div><div class="a-sub">Mr. Sharma · 15 questions</div></div>
+          <span class="a-due due-red">Tomorrow</span>
+        </div>
+        <div class="assign-item">
+          <div class="a-ico" style="background:rgba(124,58,237,0.15);">⚗️</div>
+          <div class="a-info"><div class="a-title">Chemistry Lab Report</div><div class="a-sub">Ms. Priya · Written report</div></div>
+          <span class="a-due due-org">3 days</span>
+        </div>
+        <div class="assign-item">
+          <div class="a-ico" style="background:rgba(5,150,105,0.15);">🧬</div>
+          <div class="a-info"><div class="a-title">Biology MCQ Test</div><div class="a-sub">Dr. Rao · 30 questions</div></div>
+          <span class="a-due due-grn">1 week</span>
+        </div>
+        <div style="height:12px;"></div>
+      </div>
+      <div class="gbnav">
+        <div class="bni"><i class="fas fa-home"></i><span>Home</span></div>
+        <div class="bni on"><i class="fas fa-book-open"></i><span>Courses</span></div>
+        <div class="bni"><i class="fas fa-th-large"></i><span>LMS</span></div>
+        <div class="bni"><i class="fas fa-tasks"></i><span>Tasks</span></div>
+        <div class="bni"><i class="fas fa-user"></i><span>Profile</span></div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+function sw(id, btn) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('v-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
